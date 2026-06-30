@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Oil Rig Loot</title>
+    <link rel="stylesheet" href="css/style/style.css">
+</head>
+<body>
+
+    <img src="css/image/portada.png" class="fondo-pantalla" alt="Portada Rust">
+
+    <div class="caja-rust caja-azul" style="top: 12%; left: 6%;" onclick="lootearCajaAzul(this)"></div>
+    <div class="caja-rust caja-azul" style="top: 65%; right: 6%;" onclick="lootearCajaAzul(this)"></div>
+
+    <div class="caja-rust caja-petrolera" style="top: 15%; right: 8%;" onclick="iniciarHackeo(this)">
+        <div class="timer-pantalla">LOCK: 00:10</div>
+    </div>
+    <div class="caja-rust caja-petrolera" style="top: 55%; left: 8%;" onclick="iniciarHackeo(this)">
+        <div class="timer-pantalla">LOCK: 00:10</div>
+    </div>
+
+    <div class="contenedor-formulario">
+        <form action="registrar.php" method="POST">
+            
+            <div class="pantalla-crt">
+                <div class="cabecera-terminal">Authenticate User</div>
+                
+                <div class="columna-campos">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" placeholder="Ingresa nombre" required>
+
+                    <label>Apellido</label>
+                    <input type="text" name="apellido" placeholder="Ingresa apellido" required>
+
+                    <label>RUT ID</label>
+                    <input type="text" name="rut" placeholder="12.345.678-k" required>
+                </div>
+
+                <div class="botones-pantalla">
+                    <button type="submit" class="btn-pantalla">Registrar</button>
+                    <button type="button" class="btn-pantalla btn-login">Login</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // Actualizadas las propiedades de imagen internas a las nuevas sin espacios
+        const lootMilitar = [
+            { nombre: "Puerta de Garaje", img: "css/image/puertadegaraje.png", color: "#0070dd" },
+            { nombre: "Rifle Thompson", img: "css/image/riflethompson.png", color: "#0070dd" },
+            { nombre: "Rifle Semiautomático", img: "css/image/riflesemiautomatico.png", color: "#0070dd" },
+            { nombre: "Bala 5.56", img: "css/image/bala5.57.png", color: "#5cb85c" }
+        ];
+
+        const lootPetrolera = [
+            { nombre: "Rifle Bolt", img: "css/image/riflebolt.png", color: "#ffb000" },
+            { nombre: "Máscara de Metal", img: "css/image/mascarademetal.png", color: "#a335ee" },
+            { nombre: "Explosivo C4", img: "css/image/c4.png", color: "#ff4500" }
+        ];
+
+        function lootearCajaAzul(elemento) {
+            const item = lootMilitar[Math.floor(Math.random() * lootMilitar.length)];
+            mostrarDrop(elemento, item);
+        }
+
+        function iniciarHackeo(elemento) {
+            if (elemento.getAttribute("data-hackeando") === "true") return;
+            
+            elemento.setAttribute("data-hackeando", "true");
+            const pantallaTimer = elemento.querySelector('.timer-pantalla');
+            pantallaTimer.style.display = "block";
+            pantallaTimer.classList.remove('alerta');
+            
+            let tiempoRestante = 10; 
+            pantallaTimer.innerText = `LOCK: 00:${tiempoRestante < 10 ? '0' : ''}${tiempoRestante}`;
+
+            const cuentaRegresiva = setInterval(() => {
+                tiempoRestante--;
+                
+                if (tiempoRestante <= 3) {
+                    pantallaTimer.classList.add('alerta');
+                }
+                
+                if (tiempoRestante <= 0) {
+                    clearInterval(cuentaRegresiva);
+                    pantallaTimer.style.display = "none"; 
+                    
+                    const item = lootPetrolera[Math.floor(Math.random() * lootPetrolera.length)];
+                    mostrarDrop(elemento, item);
+                    
+                    setTimeout(() => {
+                        elemento.removeAttribute("data-hackeando");
+                    }, 3500);
+                } else {
+                    pantallaTimer.innerText = `LOCK: 00:${tiempoRestante < 10 ? '0' : ''}${tiempoRestante}`;
+                }
+            }, 1000);
+        }
+
+        function mostrarDrop(elemento, item) {
+            const imagenCajaOriginal = elemento.style.backgroundImage;
+            elemento.style.backgroundImage = "none";
+            const contenidoOriginal = elemento.innerHTML;
+            elemento.innerHTML = "<span style='font-size:45px;'>💥</span>";
+            elemento.style.pointerEvents = 'none';
+
+            const drop = document.createElement('div');
+            drop.className = 'loot-drop';
+            drop.style.borderColor = item.color;
+            drop.innerHTML = `
+                <img src="${item.img}" alt="${item.nombre}">
+                <span class="item-nombre" style="color: ${item.color}">${item.nombre}</span>
+            `;
+            drop.style.left = `${elemento.offsetLeft + 20}px`;
+            drop.style.top = `${elemento.offsetTop - 40}px`;
+            document.body.appendChild(drop);
+
+            setTimeout(() => {
+                drop.remove();
+                elemento.innerHTML = contenidoOriginal;
+                elemento.style.backgroundImage = imagenCajaOriginal; 
+                elemento.style.pointerEvents = 'auto';
+            }, 3500);
+        }
+    </script>
+</body>
+</html>

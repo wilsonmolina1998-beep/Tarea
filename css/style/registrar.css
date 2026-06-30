@@ -1,0 +1,142 @@
+body { 
+    font-family: 'Arial Black', Gadget, sans-serif; 
+    margin: 0; padding: 0;
+    background-color: #1a1f1d;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden; position: relative;
+}
+
+.fondo-pantalla {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); z-index: 1;
+    pointer-events: none;
+}
+
+.contenedor-respuesta {
+    background: #1c2222; 
+    border: 4px solid #3a4440; 
+    border-radius: 16px; 
+    width: 100%; max-width: 450px;
+    box-shadow: inset 0px 0px 20px rgba(0,0,0,0.8), 0px 15px 35px rgba(0,0,0,0.7); 
+    position: relative; z-index: 10; padding: 25px;
+    color: #fff; box-sizing: border-box;
+    text-align: center;
+}
+
+.pantalla-crt {
+    background: #121816;
+    border: 3px solid #232d29;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+    position: relative;
+}
+
+.cabecera-terminal {
+    font-size: 15px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #232d29;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #52ff52;
+}
+.cabecera-terminal.error { color: #ff3333; }
+
+.mensaje-cuerpo {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d1e6dd;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.zona-premio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    min-height: 200px;
+    position: relative;
+}
+
+.caja-premio {
+    width: 190px; height: 180px;
+    background-image: url('../image/cajapetrolera.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.caja-premio:hover { transform: scale(1.06); }
+
+.timer-pantalla {
+    display: none; 
+    background: #050505; color: #ff2222;
+    padding: 4px 10px; border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace; font-size: 14px;
+    font-weight: bold; margin-top: -15px; border: 2px solid #cd412b;
+    box-shadow: 0 0 12px rgba(255,0,0,0.6);
+    text-align: center;
+}
+
+/* --- RULETA Y LOOT DROP --- */
+.loot-drop-ak {
+    position: absolute; 
+    background: #121415; 
+    border: 3px solid #ff4500; 
+    color: #fff;
+    padding: 15px; border-radius: 8px; 
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.5), 0 20px 40px rgba(0,0,0,0.9);
+    text-align: center; width: 160px;
+    z-index: 30;
+}
+
+/* Animación final flotante para el AK */
+.loot-drop-ak.ganado {
+    animation: akFlotar 3.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.loot-drop-ak img { 
+    width: 110px; height: 80px; 
+    margin-bottom: 8px; display: block; 
+    margin-left: auto; margin-right: auto; 
+    object-fit: contain; 
+}
+.loot-drop-ak .item-nombre { 
+    font-size: 12px; font-weight: bold; 
+    display: block; text-transform: uppercase; 
+}
+
+@keyframes akFlotar {
+    0% { transform: translateY(30px) scale(0.6); opacity: 0; }
+    15% { transform: translateY(0) scale(1.05); opacity: 1; }
+    25% { transform: translateY(0) scale(1); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(-70px) scale(0.8); opacity: 0; }
+}
+
+.btn-error {
+    display: inline-block; text-decoration: none;
+    width: 80%; padding: 12px; background: transparent;
+    border: 2px solid #ff3333; color: #ff3333;
+    font-weight: bold; font-size: 13px; text-transform: uppercase;
+    border-radius: 6px; margin-top: 15px;
+}
